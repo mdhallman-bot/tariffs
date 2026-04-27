@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What Is a Tariff? | Economics Current Events</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&display=swap');
+
+  :root {
+    --ink: #1a1a1a;
+    --paper: #faf8f3;
+    --cream: #f2ede0;
+    --rule: #c8b89a;
+    --accent: #8b1a1a;
+    --accent-light: #f0e6e6;
+    --muted: #6b6357;
+    --success: #2d5a27;
+    --success-bg: #eaf5e8;
+    --border: #d4c9b4;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Source Serif 4', Georgia, serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.7;
+    font-size: 17px;
+  }
+
+  /* ─── MASTHEAD ─── */
+  .masthead {
+    background: var(--ink);
+    color: white;
+    text-align: center;
+    padding: 2rem 1.5rem 1.5rem;
+    border-bottom: 4px solid var(--accent);
+  }
+  .masthead .label {
+    font-family: 'Source Serif 4', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: #aaa;
+    margin-bottom: 0.5rem;
+  }
+  .masthead h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 0.5rem;
+  }
+  .masthead .subtitle {
+    color: #ccc;
+    font-style: italic;
+    font-size: 1rem;
+  }
+
+  /* ─── PROGRESS BAR ─── */
+  .progress-bar-wrap {
+    background: var(--cream);
+    border-bottom: 1px solid var(--border);
+    padding: 0.6rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .progress-label {
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .progress-track {
+    flex: 1;
+    height: 6px;
+    background: var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 3px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+  .progress-pct {
+    font-size: 0.78rem;
+    color: var(--accent);
+    font-weight: 600;
+    min-width: 2.5rem;
+    text-align: right;
+  }
+
+  /* ─── LAYOUT ─── */
+  .container {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+  }
+
+  /* ─── SECTION HEADERS ─── */
+  .section-head {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 2.5rem 0 1.2rem;
+  }
+  .section-num {
+    background: var(--accent);
+    color: white;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    width: 2.2rem;
+    height: 2.2rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    border-bottom: 2px solid var(--rule);
+    flex: 1;
+    padding-bottom: 0.3rem;
+  }
+
+  /* ─── READING PASSAGE ─── */
+  .reading-box {
+    background: white;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    padding: 1.8rem 2rem;
+    margin-bottom: 1.5rem;
+    border-radius: 2px;
+  }
+  .reading-box .passage-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1rem;
+  }
+  .reading-box p {
+    margin-bottom: 1rem;
+    font-size: 1rem;
+  }
+  .reading-box p:last-child { margin-bottom: 0; }
+
+  .vocab-highlight {
+    background: var(--accent-light);
+    border-bottom: 2px solid var(--accent);
+    padding: 0 2px;
+    cursor: help;
+  }
+
+  /* ─── VOCAB BOX ─── */
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 0.8rem;
+    margin-bottom: 1.5rem;
+  }
+  .vocab-card {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 0.8rem 1rem;
+  }
+  .vocab-term {
+    font-weight: 600;
+    color: var(--accent);
+    font-size: 0.95rem;
+    margin-bottom: 0.25rem;
+  }
+  .vocab-def {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* ─── QUESTIONS ─── */
+  .question-block {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.4rem 1.6rem;
+    margin-bottom: 1.2rem;
+  }
+  .q-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.4rem;
+  }
+  .q-text {
+    font-weight: 600;
+    font-size: 1.02rem;
+    margin-bottom: 1rem;
+    line-height: 1.5;
+  }
+
+  /* Multiple choice */
+  .choices { display: flex; flex-direction: column; gap: 0.5rem; }
+  .choice-btn {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.65rem 1rem;
+    border: 1.5px solid var(--border);
+    border-radius: 4px;
+    cursor: pointer;
+    background: white;
+    text-align: left;
+    font-family: 'Source Serif 4', serif;
+    font-size: 0.95rem;
+    color: var(--ink);
+    transition: all 0.15s ease;
+  }
+  .choice-btn:hover { border-color: var(--accent); background: var(--accent-light); }
+  .choice-btn.correct { background: var(--success-bg); border-color: var(--success); color: var(--success); }
+  .choice-btn.wrong { background: #fef0f0; border-color: #c0392b; color: #c0392b; }
+  .choice-btn:disabled { cursor: default; }
+  .choice-letter {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    min-width: 1.4rem;
+    margin-top: 1px;
+  }
+  .feedback {
+    margin-top: 0.8rem;
+    padding: 0.6rem 0.9rem;
+    border-radius: 3px;
+    font-size: 0.9rem;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.correct { background: var(--success-bg); color: var(--success); border-left: 3px solid var(--success); }
+  .feedback.wrong { background: #fef0f0; color: #c0392b; border-left: 3px solid #c0392b; }
+
+  /* Short answer */
+  textarea {
+    width: 100%;
+    border: 1.5px solid var(--border);
+    border-radius: 4px;
+    padding: 0.75rem;
+    font-family: 'Source Serif 4', serif;
+    font-size: 0.95rem;
+    color: var(--ink);
+    resize: vertical;
+    min-height: 90px;
+    background: var(--paper);
+    transition: border-color 0.2s;
+  }
+  textarea:focus { outline: none; border-color: var(--accent); }
+  textarea.credited { border-color: var(--success); background: #f6fef5; }
+  textarea.needs-more { border-color: #c0392b; }
+
+  .sa-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 0.35rem;
+  }
+  .sa-status {
+    font-size: 0.78rem;
+    font-weight: 600;
+    transition: color 0.2s;
+  }
+  .sa-status.credited { color: var(--success); }
+  .sa-status.needs-more { color: #c0392b; }
+  .sa-status.empty { color: var(--muted); }
+  .char-count { font-size: 0.78rem; color: var(--muted); }
+
+  /* Score box on completion */
+  .score-box {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1.5rem;
+    margin: 1.5rem auto;
+    max-width: 460px;
+    text-align: left;
+  }
+  .score-box h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+    text-align: center;
+  }
+  .score-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.4rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.93rem;
+  }
+  .score-row:last-child { border-bottom: none; }
+  .score-row .label { color: var(--muted); }
+  .score-row .val { font-weight: 600; }
+  .score-total {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.75rem 0 0;
+    margin-top: 0.5rem;
+    font-size: 1.05rem;
+    font-weight: 700;
+    border-top: 2px solid var(--rule);
+  }
+  .score-total .val { color: var(--accent); font-size: 1.2rem; }
+
+  /* ─── SCENARIO ACTIVITY ─── */
+  .scenario-wrap {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .scenario-wrap h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    margin-bottom: 0.8rem;
+  }
+  .scenario-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+  @media (max-width: 560px) { .scenario-grid { grid-template-columns: 1fr; } }
+  .persona-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1rem;
+  }
+  .persona-name {
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin-bottom: 0.3rem;
+  }
+  .persona-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.5; }
+
+  /* ─── REFLECTION SECTION ─── */
+  .reflection-box {
+    background: var(--ink);
+    color: white;
+    padding: 2rem;
+    border-radius: 4px;
+    margin-top: 2rem;
+  }
+  .reflection-box h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    margin-bottom: 0.5rem;
+    color: #f0e6c8;
+  }
+  .reflection-box p { color: #ccc; font-size: 0.95rem; margin-bottom: 1.2rem; }
+  .reflection-box textarea {
+    background: rgba(255,255,255,0.08);
+    border-color: rgba(255,255,255,0.2);
+    color: white;
+  }
+  .reflection-box textarea:focus { border-color: #f0e6c8; }
+  .reflection-box textarea::placeholder { color: rgba(255,255,255,0.4); }
+
+  /* ─── NAV BUTTONS ─── */
+  .nav-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+  .btn {
+    font-family: 'Source Serif 4', serif;
+    font-size: 0.9rem;
+    padding: 0.65rem 1.4rem;
+    border-radius: 3px;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+  }
+  .btn-primary { background: var(--accent); color: white; }
+  .btn-primary:hover { background: #6b1414; }
+  .btn-secondary { background: var(--cream); color: var(--ink); border: 1px solid var(--border); }
+  .btn-secondary:hover { background: var(--border); }
+  .btn:disabled { opacity: 0.4; cursor: default; }
+
+  /* ─── PAGES ─── */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* ─── COMPLETION ─── */
+  .completion-screen {
+    text-align: center;
+    padding: 4rem 2rem;
+  }
+  .completion-screen .big-check {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+  }
+  .completion-screen h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    margin-bottom: 0.75rem;
+  }
+  .completion-screen p { color: var(--muted); max-width: 500px; margin: 0 auto 2rem; }
+
+  /* ─── DIVIDER ─── */
+  .rule { border: none; border-top: 1px solid var(--rule); margin: 1.5rem 0; }
+
+  /* ─── SUB INSTRUCTIONS ─── */
+  .sub-banner {
+    background: #fff8e1;
+    border: 1px solid #e6c84a;
+    border-radius: 4px;
+    padding: 1rem 1.2rem;
+    margin-bottom: 2rem;
+    font-size: 0.9rem;
+  }
+  .sub-banner strong { color: #8a6800; }
+
+  .quote-pull {
+    border-left: 4px solid var(--accent);
+    padding: 0.75rem 1.2rem;
+    margin: 1rem 0;
+    background: var(--accent-light);
+    font-style: italic;
+    font-size: 1.05rem;
+  }
+
+  /* ─── PRINT ─── */
+  #pdf-panel { display: none; }
+  @media print {
+    body > *:not(#pdf-panel) { display: none !important; }
+    #pdf-panel { display: block !important; font-family: Georgia, serif; font-size: 12pt; padding: 1in; }
+    #pdf-panel h1 { font-size: 18pt; margin-bottom: 6pt; }
+    #pdf-panel h2 { font-size: 13pt; margin-top: 16pt; margin-bottom: 4pt; border-bottom: 1px solid #999; }
+    #pdf-panel .response-block { margin-bottom: 14pt; }
+    #pdf-panel .r-label { font-size: 9pt; text-transform: uppercase; letter-spacing: 0.1em; color: #666; margin-bottom: 3pt; }
+    #pdf-panel .r-text { white-space: pre-wrap; border: 1px solid #ccc; padding: 8pt; min-height: 36pt; background: #f9f9f9; }
+    #pdf-panel .r-text.blank { color: #999; font-style: italic; }
+  }
+</style>
+</head>
+<body>
+
+<div class="masthead">
+  <div class="label">Economics · Current Events</div>
+  <h1>What Is a Tariff?</h1>
+  <div class="subtitle">Reading, Analysis & Reflection — 100 Minutes</div>
+</div>
+
+<div class="progress-bar-wrap">
+  <span class="progress-label">Progress</span>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  <span class="progress-pct" id="progressPct">0%</span>
+</div>
+
+<!-- ═══ PAGE 1: INTRO + READING ═══ -->
+<div class="page active" id="page-1">
+<div class="container">
+
+  <div class="sub-banner">
+    <strong>To the substitute:</strong> Students work through this activity independently on their devices. They move through each section using the buttons at the bottom. No instruction needed — everything is in the activity. Please make sure students are on task and working quietly or in pairs.
+  </div>
+
+  <div class="section-head">
+    <div class="section-num">1</div>
+    <div class="section-title">Background Reading</div>
+  </div>
+  <p style="color:var(--muted); margin-bottom:1.2rem; font-size:0.95rem;">Read the passage below carefully. Key vocabulary is <span style="background:var(--accent-light); border-bottom:2px solid var(--accent); padding:0 3px;">highlighted</span> — definitions appear in the vocabulary box after the reading.</p>
+
+  <div class="reading-box">
+    <div class="passage-label">The Basics — What Is a Tariff?</div>
+    <p>A <span class="vocab-highlight" title="A tax on imported goods">tariff</span> is a tax that a government places on goods imported from other countries. When a foreign product crosses the border, the importer — usually a business — must pay the tariff to the government. In most cases, that cost gets passed along to consumers in the form of higher prices.</p>
+    <p>Governments use tariffs for several reasons. Some tariffs are designed to <span class="vocab-highlight" title="Shield domestic producers from foreign competition">protect domestic industries</span> from cheaper foreign competition. Others are used as political leverage — a way to pressure another country into changing its behavior. Tariffs can also raise money for the government, since they function as a tax on imports.</p>
+    <p>A common point of confusion: who actually pays a tariff? The president might say a foreign country is paying, but most economists agree the cost falls primarily on American businesses and consumers. If the U.S. places a 25% tariff on steel from Canada, an American car manufacturer importing that steel pays 25% more for it — and may raise the price of its cars to cover the cost.</p>
+    <p>There's also the concept of a <span class="vocab-highlight" title="A situation where countries keep raising tariffs on each other's goods in response">trade war</span>, which happens when countries retaliate against each other's tariffs by imposing their own. For example, if the U.S. raises tariffs on Chinese goods, China may respond by raising tariffs on American goods — making U.S. exports more expensive for Chinese consumers and hurting American producers.</p>
+  </div>
+
+  <div class="reading-box" style="margin-top:1.2rem;">
+    <div class="passage-label">What's Happening Right Now (2025–2026)</div>
+    <p>Since 2025, the United States has been in the middle of one of the largest tariff expansions in modern history. The Trump administration imposed tariffs on nearly all countries, with rates on some goods reaching well above 25%. At one point, the overall average U.S. tariff rate climbed to around 27% — the highest in over a century.</p>
+    <div class="quote-pull">"Tariffs are the greatest thing ever invented." — President Trump, 2025</div>
+    <p>In February 2026, the U.S. Supreme Court ruled 6–3 that many of those tariffs — imposed under an emergency powers law called IEEPA — were illegal. As a result, the government must refund an estimated $166 billion in tariff money collected from businesses. The administration responded by imposing a new 10% global tariff under a different legal authority, currently set to last 150 days.</p>
+    <p>The financial impact has been significant. Economists estimate the current tariff regime will cost the average American household roughly $1,000–$1,500 per year in higher prices on everyday goods — from electronics to groceries to cars.</p>
+    <p>Some argue tariffs are worth it. Supporters say they protect American manufacturing jobs, reduce dependence on foreign countries, and give the U.S. leverage in trade negotiations. Critics argue they raise prices for consumers, trigger retaliation from trading partners, and don't actually reduce the <span class="vocab-highlight" title="The difference between what a country imports and what it exports">trade deficit</span> in the long run.</p>
+  </div>
+
+  <div class="section-head" style="margin-top:2rem;">
+    <div class="section-num" style="background:var(--muted);">★</div>
+    <div class="section-title" style="font-size:1.1rem;">Key Vocabulary</div>
+  </div>
+  <div class="vocab-grid">
+    <div class="vocab-card"><div class="vocab-term">Tariff</div><div class="vocab-def">A tax placed on imported goods by the government.</div></div>
+    <div class="vocab-card"><div class="vocab-term">Import</div><div class="vocab-def">A good or product brought into a country from another country.</div></div>
+    <div class="vocab-card"><div class="vocab-term">Export</div><div class="vocab-def">A good or product sent from one country to another to be sold.</div></div>
+    <div class="vocab-card"><div class="vocab-term">Trade Deficit</div><div class="vocab-def">When a country imports more than it exports — it spends more on foreign goods than it earns selling to other countries.</div></div>
+    <div class="vocab-card"><div class="vocab-term">Trade War</div><div class="vocab-def">A conflict between countries where each raises tariffs on the other's goods in retaliation.</div></div>
+    <div class="vocab-card"><div class="vocab-term">Retaliation</div><div class="vocab-def">When one country responds to another's tariffs by imposing its own tariffs.</div></div>
+    <div class="vocab-card"><div class="vocab-term">Domestic Industry</div><div class="vocab-def">Businesses that produce goods inside the United States.</div></div>
+    <div class="vocab-card"><div class="vocab-term">Consumer</div><div class="vocab-def">A person who buys goods or services — in this case, the one who ultimately pays higher prices.</div></div>
+  </div>
+
+  <div class="nav-row">
+    <div></div>
+    <button class="btn btn-primary" onclick="goTo(2)">Continue to Questions →</button>
+  </div>
+</div>
+</div>
+
+<!-- ═══ PAGE 2: COMPREHENSION QUESTIONS ═══ -->
+<div class="page" id="page-2">
+<div class="container">
+
+  <div class="section-head">
+    <div class="section-num">2</div>
+    <div class="section-title">Comprehension Check</div>
+  </div>
+  <p style="color:var(--muted); margin-bottom:1.5rem; font-size:0.95rem;">Answer each question. For multiple choice, select your answer — you'll get immediate feedback. You may go back to the reading at any time.</p>
+
+  <!-- Q1 MC -->
+  <div class="question-block" id="qblock-1">
+    <div class="q-label">Question 1 · Multiple Choice</div>
+    <div class="q-text">A tariff is best described as:</div>
+    <div class="choices">
+      <button class="choice-btn" onclick="checkMC(this,'wrong',1,'A tariff is a tax on imported goods — goods coming <em>in</em> to the country, not going out.')"><span class="choice-letter">A</span> A tax on American companies that export products to other countries</button>
+      <button class="choice-btn" onclick="checkMC(this,'correct',1,'Correct! A tariff is a tax placed on goods imported into a country.')"><span class="choice-letter">B</span> A tax placed on goods imported into the United States from foreign countries</button>
+      <button class="choice-btn" onclick="checkMC(this,'wrong',1,'A tariff is imposed by a government on imported goods — it\'s not a fee paid between private companies.')"><span class="choice-letter">C</span> A fee that foreign companies pay directly to American companies to sell their products</button>
+      <button class="choice-btn" onclick="checkMC(this,'wrong',1,'Tariffs are about trade in goods, not currency exchange.')"><span class="choice-letter">D</span> A penalty applied when a country manipulates its currency</button>
+    </div>
+    <div class="feedback" id="feedback-1"></div>
+  </div>
+
+  <!-- Q2 MC -->
+  <div class="question-block" id="qblock-2">
+    <div class="q-label">Question 2 · Multiple Choice</div>
+    <div class="q-text">According to the reading, who actually ends up paying the cost of a tariff?</div>
+    <div class="choices">
+      <button class="choice-btn" onclick="checkMC(this,'wrong',2,'The foreign country sells the good to U.S. importers — the tariff is paid when the good enters the U.S., not by the foreign government.')"><span class="choice-letter">A</span> The foreign government that exported the goods</button>
+      <button class="choice-btn" onclick="checkMC(this,'wrong',2,'The tariff is paid by the importer, but the cost is usually passed along.')"><span class="choice-letter">B</span> The U.S. government, which absorbs the cost</button>
+      <button class="choice-btn" onclick="checkMC(this,'correct',2,'Correct! Economists say tariff costs typically get passed on to American businesses and consumers through higher prices.')"><span class="choice-letter">C</span> American businesses and consumers, through higher prices</button>
+      <button class="choice-btn" onclick="checkMC(this,'wrong',2,'The foreign company sets its price before the tariff — the U.S. importer pays the tariff at the border.')"><span class="choice-letter">D</span> The foreign company that manufactured the product</button>
+    </div>
+    <div class="feedback" id="feedback-2"></div>
+  </div>
+
+  <!-- Q3 MC -->
+  <div class="question-block" id="qblock-3">
+    <div class="q-label">Question 3 · Multiple Choice</div>
+    <div class="q-text">In February 2026, the Supreme Court ruled that:</div>
+    <div class="choices">
+      <button class="choice-btn" onclick="checkMC(this,'wrong',3,'The Court ruled <em>against</em> the administration on this set of tariffs.')"><span class="choice-letter">A</span> The tariffs were fully legal and the administration could keep all money collected</button>
+      <button class="choice-btn" onclick="checkMC(this,'wrong',3,'The ruling was 6–3, which is a significant majority, not a close split.')"><span class="choice-letter">B</span> The tariffs were slightly illegal in a 5–4 decision, requiring minor changes</button>
+      <button class="choice-btn" onclick="checkMC(this,'correct',3,'Correct! The Court ruled 6–3 that the IEEPA tariffs were illegal, meaning the government has to refund about $166 billion collected from businesses.')"><span class="choice-letter">C</span> Many tariffs imposed under IEEPA were illegal, requiring refunds of $166 billion to businesses</button>
+      <button class="choice-btn" onclick="checkMC(this,'wrong',3,'Tariffs are a type of tax — this is not what the case was about.')"><span class="choice-letter">D</span> All tariffs are unconstitutional because only Congress can set tax rates</button>
+    </div>
+    <div class="feedback" id="feedback-3"></div>
+  </div>
+
+  <!-- Q4 Short Answer -->
+  <div class="question-block">
+    <div class="q-label">Question 4 · Short Answer</div>
+    <div class="q-text">The reading says the current tariff regime will cost the average American household $1,000–$1,500 per year. In your own words, explain <em>why</em> that happens — how does a tariff on foreign goods end up costing American families money?</div>
+    <textarea id="sa-1" placeholder="Type your answer here..." rows="4" oninput="gradeSA('sa-1')"></textarea>
+    <div class="sa-footer"><span class="sa-status empty" id="status-sa-1">Minimum 15 characters for credit</span><span class="char-count" id="count-sa-1">0 chars</span></div>
+  </div>
+
+  <!-- Q5 Short Answer -->
+  <div class="question-block">
+    <div class="q-label">Question 5 · Short Answer</div>
+    <div class="q-text">What is a "trade war"? Use an example from the reading (or your own example) to explain how one starts and why it can be hard to stop.</div>
+    <textarea id="sa-2" placeholder="Type your answer here..." rows="4" oninput="gradeSA('sa-2')"></textarea>
+    <div class="sa-footer"><span class="sa-status empty" id="status-sa-2">Minimum 15 characters for credit</span><span class="char-count" id="count-sa-2">0 chars</span></div>
+  </div>
+
+  <div class="nav-row">
+    <button class="btn btn-secondary" onclick="goTo(1)">← Back to Reading</button>
+    <button class="btn btn-primary" onclick="goTo(3)">Continue to Analysis →</button>
+  </div>
+</div>
+</div>
+
+<!-- ═══ PAGE 3: PERSPECTIVE ANALYSIS ═══ -->
+<div class="page" id="page-3">
+<div class="container">
+
+  <div class="section-head">
+    <div class="section-num">3</div>
+    <div class="section-title">Who Benefits? Who Pays?</div>
+  </div>
+  <p style="color:var(--muted); margin-bottom:1.5rem; font-size:0.95rem;">One of the most important economic thinking skills is seeing a policy from multiple perspectives. Below are four real people affected by tariffs. Read each profile, then answer the questions.</p>
+
+  <div class="scenario-wrap">
+    <h3>Meet These Four People</h3>
+    <div class="scenario-grid">
+      <div class="persona-card">
+        <div class="persona-name">🏭 Maria — Steel Mill Worker, Pittsburgh</div>
+        <div class="persona-desc">Maria has worked in a steel plant for 12 years. When foreign steel floods the market at lower prices, American mills struggle to compete and workers get laid off. A 25% tariff on imported steel makes foreign steel more expensive, which means more American steel gets bought — and Maria's job is more secure.</div>
+      </div>
+      <div class="persona-card">
+        <div class="persona-name">🚗 James — Car Dealer, Denver</div>
+        <div class="persona-desc">James sells both American and foreign-made cars. Many car parts are imported. When tariffs raise the cost of those parts, automakers pass the cost to dealerships, who pass it to buyers. James is seeing customers walk away from sticker prices that have gone up $2,000–$4,000 per vehicle.</div>
+      </div>
+      <div class="persona-card">
+        <div class="persona-name">🌽 Chen — Soybean Farmer, Iowa</div>
+        <div class="persona-desc">Chen grows soybeans and relies on China as a major buyer of American crops. When the U.S. imposes tariffs on Chinese goods, China retaliates with tariffs on American soybeans — making Chen's product more expensive for Chinese buyers. Chen has lost significant overseas contracts and revenue.</div>
+      </div>
+      <div class="persona-card">
+        <div class="persona-name">🛒 Alicia — Single Mom, Aurora, CO</div>
+        <div class="persona-desc">Alicia works two jobs and stretches every dollar. Tariffs have gradually raised prices on electronics, appliances, and groceries. She doesn't think about tariffs directly — she just notices that everything costs a little more. Her budget is tighter even though her paycheck hasn't changed.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="question-block">
+    <div class="q-label">Question 6 · Analysis</div>
+    <div class="q-text">Looking at the four profiles: who seems to <em>benefit</em> from tariffs, and who seems to be <em>hurt</em> by them? Explain your reasoning using at least two of the profiles.</div>
+    <textarea id="sa-3" placeholder="Type your answer here..." rows="5" oninput="gradeSA('sa-3')"></textarea>
+    <div class="sa-footer"><span class="sa-status empty" id="status-sa-3">Minimum 15 characters for credit</span><span class="char-count" id="count-sa-3">0 chars</span></div>
+  </div>
+
+  <div class="question-block">
+    <div class="q-label">Question 7 · Critical Thinking</div>
+    <div class="q-text">President Trump says tariffs are good for America. Based on what you've read, do you think that's always true, sometimes true, or rarely true? Explain using evidence from the reading or the profiles above.</div>
+    <textarea id="sa-4" placeholder="Type your answer here..." rows="5" oninput="gradeSA('sa-4')"></textarea>
+    <div class="sa-footer"><span class="sa-status empty" id="status-sa-4">Minimum 15 characters for credit</span><span class="char-count" id="count-sa-4">0 chars</span></div>
+  </div>
+
+  <div class="question-block">
+    <div class="q-label">Question 8 · Vocabulary Application</div>
+    <div class="q-text">Use the word <strong>retaliation</strong> correctly in a sentence that explains how trade wars get worse over time.</div>
+    <textarea id="sa-5" placeholder="Type your sentence here..." rows="2" oninput="gradeSA('sa-5')"></textarea>
+    <div class="sa-footer"><span class="sa-status empty" id="status-sa-5">Minimum 15 characters for credit</span><span class="char-count" id="count-sa-5">0 chars</span></div>
+  </div>
+
+  <div class="nav-row">
+    <button class="btn btn-secondary" onclick="goTo(2)">← Back to Questions</button>
+    <button class="btn btn-primary" onclick="goTo(4)">Continue to Reflection →</button>
+  </div>
+</div>
+</div>
+
+<!-- ═══ PAGE 4: REFLECTION + CONNECTION ═══ -->
+<div class="page" id="page-4">
+<div class="container">
+
+  <div class="section-head">
+    <div class="section-num">4</div>
+    <div class="section-title">Making Connections</div>
+  </div>
+
+  <p style="color:var(--muted); margin-bottom:1.5rem; font-size:0.95rem;">Now that you understand how tariffs work, think about what you've learned in economics class and connect it to the real world.</p>
+
+  <div class="question-block">
+    <div class="q-label">Question 9 · Economics Connection</div>
+    <div class="q-text">In economics, we talk about <strong>supply and demand</strong>. How might a tariff affect the supply of a product and its price? Walk through the logic step by step.</div>
+    <textarea id="sa-6" placeholder="Start with what happens to the supply of imported goods when a tariff is applied, then follow the chain..." rows="5" oninput="gradeSA('sa-6')"></textarea>
+    <div class="sa-footer"><span class="sa-status empty" id="status-sa-6">Minimum 15 characters for credit</span><span class="char-count" id="count-sa-6">0 chars</span></div>
+  </div>
+
+  <div class="question-block">
+    <div class="q-label">Question 10 · Real World</div>
+    <div class="q-text">Think of a product you or your family buys regularly. Could it be affected by tariffs? Who made it, where was it made, and what might happen to its price if the U.S. raised tariffs on goods from that country?</div>
+    <textarea id="sa-7" placeholder="Think about electronics, clothing, food, cars, etc." rows="4" oninput="gradeSA('sa-7')"></textarea>
+    <div class="sa-footer"><span class="sa-status empty" id="status-sa-7">Minimum 15 characters for credit</span><span class="char-count" id="count-sa-7">0 chars</span></div>
+  </div>
+
+  <div class="reflection-box">
+    <h2>Big Picture Reflection</h2>
+    <p>We're about to start a unit on international economics. Tariffs are just one piece of a much larger puzzle — countries trade with each other constantly, and the rules of that trade shape everyday life in ways most people don't notice.</p>
+
+    <div style="margin-bottom:1.2rem;">
+      <div style="font-size:0.78rem; letter-spacing:0.15em; text-transform:uppercase; color:#aaa; margin-bottom:0.4rem;">Question 11 · Big Picture</div>
+      <div style="font-weight:600; margin-bottom:0.8rem; color:#f0e6c8;">In one or two sentences: what is the most surprising or interesting thing you learned today? Why did it stand out to you?</div>
+      <textarea id="sa-8" placeholder="Write your reflection here..." rows="3" oninput="gradeSA('sa-8')"></textarea>
+      <div class="sa-footer" style="margin-top:0.35rem;"><span class="sa-status empty" id="status-sa-8" style="color:#aaa;">Minimum 15 characters for credit</span><span class="char-count" id="count-sa-8" style="color:#aaa;">0 chars</span></div>
+    </div>
+
+    <div>
+      <div style="font-size:0.78rem; letter-spacing:0.15em; text-transform:uppercase; color:#aaa; margin-bottom:0.4rem;">Question 12 · Looking Ahead</div>
+      <div style="font-weight:600; margin-bottom:0.8rem; color:#f0e6c8;">Write one genuine question you have about international trade or tariffs that you'd like to learn more about.</div>
+      <textarea id="sa-9" placeholder="What are you curious about?" rows="3" oninput="gradeSA('sa-9')"></textarea>
+      <div class="sa-footer" style="margin-top:0.35rem;"><span class="sa-status empty" id="status-sa-9" style="color:#aaa;">Minimum 15 characters for credit</span><span class="char-count" id="count-sa-9" style="color:#aaa;">0 chars</span></div>
+    </div>
+  </div>
+
+  <div class="nav-row">
+    <button class="btn btn-secondary" onclick="goTo(3)">← Back to Analysis</button>
+    <button class="btn btn-primary" onclick="goTo(5)">Submit & Finish →</button>
+  </div>
+</div>
+</div>
+
+<!-- ═══ PAGE 5: COMPLETION ═══ -->
+<div class="page" id="page-5">
+<div class="container">
+  <div class="completion-screen">
+    <div class="big-check">✓</div>
+    <h2>Activity Complete</h2>
+    <p>Here's your score breakdown. Short answers need at least 15 characters to earn credit.</p>
+    <div class="score-box" id="scoreBox">
+      <h3>Score Summary</h3>
+      <div class="score-row"><span class="label">Multiple Choice (3 questions)</span><span class="val" id="sc-mc">—</span></div>
+      <div class="score-row"><span class="label">Short Answer — credited responses</span><span class="val" id="sc-sa">—</span></div>
+      <div class="score-total"><span>Total</span><span class="val" id="sc-total">—</span></div>
+    </div>
+    <button class="btn btn-primary" onclick="saveAsPDF()" style="margin-bottom:1rem;">Save as PDF</button>
+    <br>
+    <button class="btn btn-secondary" onclick="goTo(1)">← Review from the Beginning</button>
+  </div>
+</div>
+</div>
+
+<!-- ─── PDF PANEL ─── -->
+<div id="pdf-panel"></div>
+
+<script>
+  const MIN_CHARS = 15;
+
+  const state = {
+    mcAnswered: {},
+    shortAnswers: {
+      'sa-1': '', 'sa-2': '', 'sa-3': '', 'sa-4': '',
+      'sa-5': '', 'sa-6': '', 'sa-7': '', 'sa-8': '', 'sa-9': ''
+    }
+  };
+
+  function gradeSA(id) {
+    const ta = document.getElementById(id);
+    const val = ta.value;
+    const len = val.trim().length;
+    const statusEl = document.getElementById('status-' + id);
+    const countEl = document.getElementById('count-' + id);
+
+    state.shortAnswers[id] = val;
+    countEl.textContent = len + ' chars';
+
+    if (len === 0) {
+      ta.className = '';
+      statusEl.className = 'sa-status empty';
+      statusEl.textContent = 'Minimum 15 characters for credit';
+    } else if (len < MIN_CHARS) {
+      ta.className = 'needs-more';
+      statusEl.className = 'sa-status needs-more';
+      statusEl.textContent = (MIN_CHARS - len) + ' more character' + (MIN_CHARS - len === 1 ? '' : 's') + ' needed for credit';
+    } else {
+      ta.className = 'credited';
+      statusEl.className = 'sa-status credited';
+      statusEl.textContent = '✓ Credit earned';
+    }
+
+    updateProgress();
+  }
+
+  function goTo(n) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + n).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (n === 5) updateScoreDisplay();
+    updateProgress();
+  }
+
+  function checkMC(btn, result, qNum, explanation) {
+    const block = document.getElementById('qblock-' + qNum);
+    if (block.dataset.answered) return;
+    block.dataset.answered = '1';
+
+    const allBtns = block.querySelectorAll('.choice-btn');
+    allBtns.forEach(b => b.disabled = true);
+
+    btn.classList.add(result);
+
+    const fb = document.getElementById('feedback-' + qNum);
+    fb.className = 'feedback show ' + result;
+    fb.innerHTML = explanation;
+
+    state.mcAnswered[qNum] = result;
+    updateProgress();
+  }
+
+  function countSACredit() {
+    return Object.values(state.shortAnswers).filter(v => v.trim().length >= MIN_CHARS).length;
+  }
+
+  function countMCCorrect() {
+    return Object.values(state.mcAnswered).filter(v => v === 'correct').length;
+  }
+
+  function updateProgress() {
+    const totalItems = 12; // 3 MC + 9 SA
+    const done = Object.keys(state.mcAnswered).length + countSACredit();
+    const pct = Math.round((done / totalItems) * 100);
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('progressPct').textContent = pct + '%';
+  }
+
+  function updateScoreDisplay() {
+    const mcCorrect = countMCCorrect();
+    const mcTotal = 3;
+    const saCredit = countSACredit();
+    const saTotal = 9;
+    const total = mcCorrect + saCredit;
+    const grandTotal = mcTotal + saTotal;
+
+    document.getElementById('sc-mc').textContent = mcCorrect + ' / ' + mcTotal + ' correct';
+    document.getElementById('sc-sa').textContent = saCredit + ' / ' + saTotal + ' responses credited';
+    document.getElementById('sc-total').textContent = total + ' / ' + grandTotal;
+  }
+
+  function saveAsPDF() {
+    const saLabels = {
+      'sa-1': 'Q4 — How does a tariff cost American families money?',
+      'sa-2': 'Q5 — What is a trade war and how does one start?',
+      'sa-3': 'Q6 — Who benefits and who is hurt by tariffs?',
+      'sa-4': 'Q7 — Are tariffs always good for America?',
+      'sa-5': 'Q8 — Use "retaliation" in a sentence about trade wars.',
+      'sa-6': 'Q9 — How do tariffs affect supply and price?',
+      'sa-7': 'Q10 — A product you buy that could be affected by tariffs',
+      'sa-8': 'Q11 — Most surprising thing you learned today',
+      'sa-9': 'Q12 — One question you have about international trade'
+    };
+
+    const mcLabels = {
+      1: 'Q1 — What is a tariff?',
+      2: 'Q2 — Who pays the cost of a tariff?',
+      3: 'Q3 — What did the Supreme Court rule in February 2026?'
+    };
+
+    const mcCorrect = countMCCorrect();
+    const saCredit = countSACredit();
+    const total = mcCorrect + saCredit;
+
+    let html = '<h1>Tariff Activity — Student Responses</h1>';
+    html += `<p style="margin-bottom:12pt;"><strong>Score: ${total} / 12</strong> &nbsp;|&nbsp; MC: ${mcCorrect}/3 correct &nbsp;|&nbsp; Short Answer: ${saCredit}/9 credited</p>`;
+
+    html += '<h2>Multiple Choice</h2>';
+    for (let num = 1; num <= 3; num++) {
+      const result = state.mcAnswered[num];
+      html += `<div class="response-block"><div class="r-label">${mcLabels[num]}</div>`;
+      if (result) {
+        html += `<div class="r-text">${result === 'correct' ? '✓ Correct' : '✗ Incorrect'}</div>`;
+      } else {
+        html += `<div class="r-text blank">(not answered)</div>`;
+      }
+      html += '</div>';
+    }
+
+    html += '<h2>Short Answer Responses</h2>';
+    for (const [id, label] of Object.entries(saLabels)) {
+      const val = state.shortAnswers[id];
+      const credited = val.trim().length >= MIN_CHARS;
+      html += `<div class="response-block"><div class="r-label">${label} &nbsp;<span style="font-weight:700;color:${credited ? '#2d5a27' : '#c0392b'}">${credited ? '✓ Credited' : '✗ Not credited'}</span></div>`;
+      html += val.trim()
+        ? `<div class="r-text">${val.trim()}</div>`
+        : `<div class="r-text blank">(not completed)</div>`;
+      html += '</div>';
+    }
+
+    document.getElementById('pdf-panel').innerHTML = html;
+    setTimeout(() => window.print(), 100);
+  }
+</script>
+</body>
+</html>
